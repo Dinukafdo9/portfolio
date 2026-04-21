@@ -1,0 +1,32 @@
+{
+  "chatProject": {
+    "url": "https://picsum.photos/seed/chat/600/400",
+    "alt": "WEB CHAT",
+    "dataAiHint": "project image"
+  },
+  "portfolioProject": {
+    "url": "https://picsum.photos/seed/portfolio/600/400",
+    "alt": "Portfolio Website",
+    "dataAiHint": "website portfolio"
+  },
+  "chatUiGallery": {
+    "url": "https://picsum.photos/seed/chat-ui/800/600",
+    "alt": "Chat Interface",
+    "dataAiHint": "app screenshot"
+  },
+  "loginScreenGallery": {
+    "url": "https://picsum.photos/seed/login-screen/800/600",
+    "alt": "Login Screen",
+    "dataAiHint": "app interface"
+  },
+  "cleanCodeBlog": {
+    "url": "https://picsum.photos/seed/clean-code/600/400",
+    "alt": "The Importance of Clean Code",
+    "dataAiHint": "code editor"
+  },
+  "profilePicture": {
+    "url": "https://picsum.photos/seed/profile/300/300",
+    "alt": "Dinuka Fernando Profile",
+    "dataAiHint": "profile person"
+  }
+}

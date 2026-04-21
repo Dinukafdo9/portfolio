@@ -1,0 +1,33 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function to check if the user is an admin
+    // IMPORTANT: Replace 'REPLACE_WITH_YOUR_UID' with your actual UID from Firebase Auth console
+    function isAdmin() {
+      return request.auth != null && (request.auth.uid == 'REPLACE_WITH_YOUR_UID' || request.auth.uid == 'YOUR_ADMIN_UID');
+    }
+
+    // User Profiles: Users can read profiles, but only edit their own.
+    match /users/{userId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && (request.auth.uid == userId || isAdmin());
+    }
+
+    // Chat Messages: Only users approved for chat can read or send messages.
+    match /messages/{messageId} {
+      allow read, create: if request.auth != null && 
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'approved_for_chat';
+      allow delete, update: if isAdmin();
+    }
+
+    // Guestbook: Anyone can read approved messages. Only approved guestbook users can post.
+    match /guestbook/{msgId} {
+      allow read: if resource.data.status == 'approved' || isAdmin();
+      allow create: if request.auth != null && 
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status == 'approved_for_guestbook';
+      allow update, delete: if isAdmin();
+    }
+  }
+}

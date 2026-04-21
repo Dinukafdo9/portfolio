@@ -1,0 +1,9 @@
+# See https://www.robotstxt.org/robotstxt.html for documentation on how to use the robots.txt file
+#
+# This file allows all web crawlers to access all content on the site, which is
+# standard for a portfolio website that you want to be discovered.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://code-canvas-8wjka.web.app/sitemap.xml
